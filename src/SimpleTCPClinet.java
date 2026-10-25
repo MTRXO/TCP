@@ -11,7 +11,8 @@ public class SimpleTCPClinet {
 
 
         String HOST = "51.91.125.86";
-        int PORT = 5250;
+        int PORT = 5251;
+        String Password = "TCP I like!";
 
         try (Socket socket = new Socket(HOST,PORT)) {
             //Pobieranie wiadomosci od serwera
@@ -26,6 +27,9 @@ public class SimpleTCPClinet {
 
             String messageFromServer = in.readLine();
             System.out.println("Server:" + messageFromServer);
+            out.println(Password);
+            String messageFromClient = in.readLine();
+            System.out.println("Server_Sec:" + messageFromClient);
 
         } catch (IOException ex){
 
